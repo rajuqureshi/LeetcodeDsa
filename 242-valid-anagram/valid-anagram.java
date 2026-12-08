@@ -1,18 +1,20 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
         if (s.length() != t.length()) return false;
-        Map<Character,Integer> map = new HashMap<>();
-        for(int i=0;i<s.length();i++){
-            map.put(s.charAt(i),map.getOrDefault(s.charAt(i),0)+1);
+
+        int[] count = new int[26];
+
+        // Increment for s, decrement for t in a single pass
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+            count[t.charAt(i) - 'a']--;
         }
 
-        for(int i=0;i<t.length();i++){
-            char ch = t.charAt(i);
-            if(!map.containsKey(ch)) return false;
-                int freq = map.get(ch);
-                if(freq==0) return false;
-                else map.put(ch,freq-1);
-            }
+        // If they are anagrams, all counts must return to 0
+        for (int c : count) {
+            if (c != 0) return false;
+        }
+
         return true;
     }
 }
