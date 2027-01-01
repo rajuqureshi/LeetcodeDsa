@@ -1,33 +1,43 @@
 class Solution {
+
     public String longestPalindrome(String s) {
-        if (s == null || s.length() < 2) {
-            return s;
-        }
 
         int start = 0;
-        int end = 0;
+        int maxLength = 1;
 
-        for (int center = 0; center < s.length(); center++) {
-            int oddLength = expand(s, center, center);
-            int evenLength = expand(s, center, center + 1);
-            int length = Math.max(oddLength, evenLength);
+        for (int i = 0; i < s.length(); i++) {
 
-            if (length > end - start + 1) {
-                start = center - (length - 1) / 2;
-                end = center + length / 2;
+            // Case 1: Odd length palindrome
+            int oddLength = expandAroundCenter(s, i, i);
+
+            // Case 2: Even length palindrome
+            int evenLength = expandAroundCenter(s, i, i + 1);
+
+            // Find the maximum length
+            int currentLength = Math.max(oddLength, evenLength);
+
+            if (currentLength > maxLength) {
+
+                maxLength = currentLength;
+
+                start = i - (currentLength - 1) / 2;
             }
         }
 
-        return s.substring(start, end + 1);
+        return s.substring(start, start + maxLength);
     }
 
-    public int expand(String s, int left, int right) {
-        while (left >= 0 && right < s.length()
-                && s.charAt(left) == s.charAt(right)) {
+    private int expandAroundCenter(String s, int left, int right) {
+
+        while (left >= 0 &&
+               right < s.length() &&
+               s.charAt(left) == s.charAt(right)) {
+
             left--;
             right++;
         }
 
+        // Calculate palindrome length
         return right - left - 1;
     }
 }
