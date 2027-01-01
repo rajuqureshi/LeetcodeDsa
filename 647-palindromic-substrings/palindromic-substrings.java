@@ -1,22 +1,38 @@
+
 class Solution {
-    public static boolean isPalindrome(String s ,int i,int j){
-        while(i<j){
-            if(s.charAt(i)!=s.charAt(j)){
-                return false;
-            }
-            i++;
-            j--;
-        }
-        return true;
-    }
+
     public int countSubstrings(String s) {
-        int n = s.length();
+
         int count = 0;
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                if(isPalindrome(s,i,j)) count++;
-            }
+        int n= s.length();
+        for (int i = 0; i < n; i++) {
+
+            // Case 1: Odd-length palindromes
+            count += expandAround(s, i, i);
+
+            // Case 2: Even-length palindromes
+            count += expandAround(s, i, i + 1);
         }
+
+        return count;
+    }
+
+    private int expandAround(String s, int i, int j) {
+
+        int count = 0;
+
+        while (i >= 0 &&
+               j < s.length() &&
+               s.charAt(i) == s.charAt(j)) {
+
+            // Found one palindrome
+            count++;
+
+            // Expand outward
+            i--;
+            j++;
+        }
+
         return count;
     }
 }
